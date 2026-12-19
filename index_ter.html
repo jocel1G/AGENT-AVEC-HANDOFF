@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terre & Mains, atelier de poterie chaleureux pour découvrir le tournage et le modelage, même en tant que débutant.">
+  <title>Terre &amp; Mains — Atelier de poterie</title>
+  <style>
+    :root {
+      --clay: #a65f45;
+      --clay-dark: #744331;
+      --cream: #f8f3eb;
+      --sand: #e8d8c3;
+      --sage: #7a846a;
+      --ink: #3f352f;
+      --white: #fffdf9;
+      --shadow: 0 18px 45px rgba(84, 58, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: absolute;
+      z-index: 2;
+      width: 100%;
+      padding: 24px 0;
+      color: var(--white);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 720px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--white);
+      text-align: center;
+      background:
+        linear-gradient(rgba(46, 31, 24, 0.5), rgba(46, 31, 24, 0.66)),
+        url("https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1800&q=85") center 48% / cover;
+    }
+
+    .hero-content {
+      width: min(780px, calc(100% - 40px));
+      padding-top: 70px;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: clamp(3rem, 8vw, 6.3rem);
+      font-weight: 400;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: var(--clay-dark);
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--clay);
+      box-shadow: 0 10px 25px rgba(44, 27, 18, 0.22);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--clay-dark);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: #75665d;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .gallery figure {
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery img {
+      height: 360px;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.035);
+    }
+
+    figcaption {
+      padding: 18px 20px 20px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+    }
+
+    .faq-section {
+      background: #eee2d2;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      overflow: hidden;
+      border: 1px solid #d6c0a5;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 25px rgba(84, 58, 42, 0.05);
+    }
+
+    summary {
+      position: relative;
+      padding: 21px 58px 21px 24px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--clay-dark);
+      font-weight: 700;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      position: absolute;
+      top: 18px;
+      right: 23px;
+      content: "+";
+      font-size: 1.5rem;
+      font-weight: 400;
+      transition: transform 0.25s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .answer {
+      padding: 0 24px 22px;
+      color: #6b5d55;
+      animation: reveal 0.25s ease;
+    }
+
+    .answer p {
+      margin: 0;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contact-section {
+      padding-bottom: 110px;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-intro {
+      padding: clamp(34px, 6vw, 70px);
+      color: var(--white);
+      background: var(--sage);
+    }
+
+    .contact-intro h2 {
+      color: var(--white);
+    }
+
+    .contact-intro p {
+      color: #f5f1e9;
+    }
+
+    .contact-note {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    form {
+      padding: clamp(34px, 6vw, 70px);
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--clay-dark);
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #d9cbbd;
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: var(--ink);
+      background: #fffefa;
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--clay);
+      box-shadow: 0 0 0 4px rgba(166, 95, 69, 0.13);
+    }
+
+    .confirmation {
+      display: none;
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: #34452d;
+      background: #e4eddc;
+      font-weight: 600;
+    }
+
+    .confirmation.visible {
+      display: block;
+    }
+
+    footer {
+      padding: 28px 20px;
+      color: #eee4d7;
+      background: var(--clay-dark);
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 19px 0;
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.9rem;
+      }
+
+      .nav-links li:first-child {
+        display: none;
+      }
+
+      .hero {
+        min-height: 650px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .gallery,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery img {
+        height: 330px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">Terre &amp; Mains</a>
+      <ul class="nav-links">
+        <li><a href="#creations">Créations</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#contact">Réserver</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <span class="eyebrow">Atelier de poterie</span>
+        <h1>Créez de vos mains,<br>à votre rythme.</h1>
+        <p>Découvrez le plaisir de façonner la terre dans une ambiance calme et bienveillante. Aucun prérequis, juste l'envie d'essayer.</p>
+        <a class="button" href="#contact">Réserver une séance</a>
+      </div>
+    </section>
+
+    <section id="creations">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Au fil de l'argile</span>
+          <h2>En images</h2>
+          <p>Chaque création porte la trace de sa main. Voici quelques objets réalisés dans notre atelier, simples, utiles et singuliers.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=85" alt="Vases en céramique aux formes arrondies" loading="lazy">
+            <figcaption>Vases aux lignes organiques</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1614878698803-3b8e0b0a8c3f?auto=format&fit=crop&w=900&q=85" alt="Tasses en poterie posées dans un atelier" loading="lazy">
+            <figcaption>Tasses du quotidien</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85" alt="Bols en céramique faits à la main" loading="lazy">
+            <figcaption>Bols façonnés à la main</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="questions">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pour bien commencer</span>
+          <h2>Questions fréquentes</h2>
+          <p>Tout ce qu'il faut savoir avant de mettre les mains dans la terre.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Peut-on participer sans aucune expérience&nbsp;?</summary>
+            <div class="answer">
+              <p>Bien sûr. Les séances débutants reprennent les gestes essentiels pas à pas. Nous vous accompagnons tout au long de la création.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Quel cours choisir pour une première fois&nbsp;?</summary>
+            <div class="answer">
+              <p>Le cours découverte de deux heures est idéal pour essayer le modelage. Pour apprendre le tournage, choisissez une séance d'initiation d'une demi-journée.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Faut-il apporter du matériel ou une tenue particulière&nbsp;?</summary>
+            <div class="answer">
+              <p>L'argile, les outils et les tabliers sont fournis. Venez simplement avec une tenue confortable qui ne craint pas quelques taches.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Quand pourrai-je récupérer ma création&nbsp;?</summary>
+            <div class="answer">
+              <p>Après séchage, cuisson et émaillage, votre pièce sera prête dans un délai d'environ trois à quatre semaines. Nous vous prévenons dès qu'elle vous attend.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-intro">
+            <span class="eyebrow">Votre place vous attend</span>
+            <h2>Nous contacter</h2>
+            <p>Indiquez-nous la séance qui vous intéresse, le nombre de participants et vos disponibilités. Nous reviendrons vers vous rapidement pour confirmer la réservation.</p>
+            <div class="contact-note">
+              <strong>Atelier Terre &amp; Mains</strong><br>
+              Cours en petits groupes, du mardi au samedi
+            </div>
+          </div>
+          <form id="reservation-form">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Adresse e-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Par exemple : j'aimerais réserver un cours découverte..." required></textarea>
+            </div>
+            <button class="button" type="submit">Envoyer</button>
+            <p class="confirmation" id="confirmation" role="status" aria-live="polite">Merci&nbsp;! Votre demande est bien reçue. L'équipe Terre &amp; Mains vous répondra très vite pour organiser votre séance.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Terre &amp; Mains — Façonné avec patience, partagé avec plaisir.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("reservation-form");
+    const confirmation = document.getElementById("confirmation");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      confirmation.classList.add("visible");
+      form.reset();
+      confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>

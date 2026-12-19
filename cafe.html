@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Page & Café, un café-librairie cosy pour lire, savourer et prendre son temps.">
+  <title>Le Page & Café — Café-librairie cosy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --cream: #f7f1e7;
+      --paper: #fffdf8;
+      --green: #2f5146;
+      --green-light: #dce8dc;
+      --terracotta: #bc6547;
+      --gold: #c99a5b;
+      --ink: #2e302c;
+      --muted: #696b63;
+      --line: rgba(47, 81, 70, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "DM Sans", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+      color: var(--paper);
+    }
+
+    .welcome-banner {
+      margin: 0;
+      padding: 8px 20px;
+      color: var(--green);
+      background: #f1dfc4;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: 700px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 81% 30%, rgba(245, 212, 163, 0.19), transparent 24%),
+        linear-gradient(115deg, #263f37 0%, #35594c 62%, #26473d 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      top: 18%;
+      right: 5%;
+    }
+
+    .hero::after {
+      width: 285px;
+      height: 285px;
+      top: 28%;
+      right: 11%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+      padding: 150px 0 80px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: #e9c895;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 36px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.08;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 28px;
+      font-size: clamp(3.7rem, 7vw, 6.5rem);
+      letter-spacing: -0.045em;
+    }
+
+    .hero-intro {
+      max-width: 570px;
+      margin: 0 0 36px;
+      color: rgba(255, 253, 248, 0.76);
+      font-size: 1.08rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 22px;
+      border-radius: 100px;
+      color: var(--green);
+      background: var(--paper);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #f1dfc4;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 430px;
+    }
+
+    .book-stack {
+      position: absolute;
+      right: 8%;
+      bottom: 45px;
+      display: grid;
+      gap: 8px;
+      width: 330px;
+      transform: rotate(-4deg);
+    }
+
+    .book {
+      height: 38px;
+      padding: 0 28px;
+      border-radius: 3px 14px 14px 3px;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.16);
+      color: rgba(255, 255, 255, 0.8);
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 38px;
+    }
+
+    .book:nth-child(1) {
+      width: 83%;
+      margin-left: auto;
+      background: #b9684b;
+    }
+
+    .book:nth-child(2) {
+      width: 100%;
+      background: #c49a67;
+    }
+
+    .book:nth-child(3) {
+      width: 92%;
+      margin-left: 7%;
+      background: #758477;
+    }
+
+    .cup {
+      position: absolute;
+      top: 35px;
+      right: 22%;
+      width: 190px;
+      height: 235px;
+      border-radius: 8px 8px 72px 72px;
+      background: #efe4cf;
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.25), inset 0 -12px 0 rgba(93, 76, 56, 0.07);
+    }
+
+    .cup::before {
+      position: absolute;
+      top: -11px;
+      left: -2px;
+      width: 194px;
+      height: 44px;
+      content: "";
+      border-radius: 50%;
+      background: #4c3022;
+      border: 10px solid #e5d7be;
+      box-sizing: border-box;
+    }
+
+    .cup::after {
+      position: absolute;
+      top: 57px;
+      right: -70px;
+      width: 75px;
+      height: 95px;
+      content: "";
+      border: 16px solid #efe4cf;
+      border-left: 0;
+      border-radius: 0 50px 50px 0;
+    }
+
+    .steam {
+      position: absolute;
+      top: -75px;
+      left: 69px;
+      width: 55px;
+      height: 65px;
+      border-left: 3px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      transform: rotate(18deg);
+    }
+
+    .steam.second {
+      top: -92px;
+      left: 105px;
+      transform: rotate(-8deg);
+    }
+
+    section {
+      padding: 105px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--terracotta);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: clamp(2.3rem, 4vw, 3.9rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading > p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+    }
+
+    .feature {
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 253, 248, 0.64);
+    }
+
+    .feature-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-light);
+      font-size: 1.3rem;
+    }
+
+    .feature h3,
+    .drink h3 {
+      color: var(--green);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .gallery-section {
+      padding-top: 0;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      margin: 0;
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 16px 35px rgba(47, 81, 70, 0.13);
+    }
+
+    .gallery-card:nth-child(2) img {
+      aspect-ratio: 4 / 5.35;
+    }
+
+    .gallery-card figcaption {
+      padding: 15px 5px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .gallery-card strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--green);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.12rem;
+    }
+
+    .drinks-section {
+      background: #e5eadd;
+    }
+
+    .drinks-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .drinks-heading .section-heading {
+      margin-bottom: 0;
+    }
+
+    .drinks-note {
+      max-width: 275px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .drink-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .drink {
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: 0 15px 35px rgba(40, 68, 58, 0.07);
+    }
+
+    .drink-visual {
+      display: grid;
+      min-height: 210px;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drink-visual::before,
+    .drink-visual::after {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+    }
+
+    .drink-visual::before {
+      width: 180px;
+      height: 180px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .drink-visual::after {
+      width: 115px;
+      height: 115px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+
+    .visual-latte {
+      background: #d9b58e;
+    }
+
+    .visual-pistachio {
+      background: #8eaa8b;
+    }
+
+    .visual-spiced {
+      background: #bf7459;
+    }
+
+    .mini-cup {
+      z-index: 1;
+      display: grid;
+      width: 102px;
+      height: 102px;
+      place-items: center;
+      border: 8px solid #f8eddb;
+      border-radius: 50%;
+      color: #fbf2e8;
+      background: #8a553d;
+      box-shadow: 0 16px 25px rgba(78, 50, 36, 0.2);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+    }
+
+    .visual-pistachio .mini-cup {
+      color: #35533d;
+      background: #b5c79f;
+    }
+
+    .visual-spiced .mini-cup {
+      background: #5d362a;
+    }
+
+    .drink-copy {
+      padding: 28px 30px 31px;
+    }
+
+    .drink-number {
+      color: var(--terracotta);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    .drink p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hours-section {
+      padding-bottom: 95px;
+    }
+
+    .hours-card {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      overflow: hidden;
+      border-radius: 30px;
+      color: var(--paper);
+      background: var(--green);
+    }
+
+    .hours-intro {
+      padding: 65px;
+      background:
+        linear-gradient(rgba(27, 59, 49, 0.88), rgba(27, 59, 49, 0.88)),
+        repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255, 255, 255, 0.07) 18px, rgba(255, 255, 255, 0.07) 19px);
+    }
+
+    .hours-intro .section-kicker {
+      color: #e9c895;
+    }
+
+    .hours-intro h2 {
+      color: var(--paper);
+    }
+
+    .hours-intro > p:last-child {
+      max-width: 380px;
+      margin-bottom: 0;
+      color: rgba(255, 253, 248, 0.68);
+    }
+
+    .hours-list {
+      padding: 45px 60px;
+    }
+
+    .hours-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hours-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .hours-row span:last-child {
+      color: #ead8ba;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .address {
+      margin: 26px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 253, 248, 0.66);
+      font-size: 0.88rem;
+    }
+
+    .testimonials-section {
+      padding-top: 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial {
+      margin: 0;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: 0 15px 35px rgba(47, 81, 70, 0.07);
+    }
+
+    .testimonial-rating {
+      margin: 0 0 18px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .testimonial blockquote {
+      margin: 0 0 26px;
+      color: var(--green);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .testimonial figcaption {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .testimonial figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .faq-section {
+      padding-top: 0;
+    }
+
+    .faq-list {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 15px 35px rgba(47, 81, 70, 0.07);
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item h3 {
+      margin: 0;
+      font-family: inherit;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+      padding: 25px 30px;
+      border: 0;
+      color: var(--green);
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      transition: background 180ms ease;
+    }
+
+    .faq-question:hover {
+      background: var(--green-light);
+    }
+
+    .faq-question:focus-visible {
+      outline: 3px solid rgba(188, 101, 71, 0.35);
+      outline-offset: -3px;
+    }
+
+    .faq-indicator {
+      flex: 0 0 auto;
+      color: var(--terracotta);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 220ms ease;
+    }
+
+    .faq-item.is-open .faq-indicator {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 280ms ease;
+    }
+
+    .faq-item.is-open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      padding: 0 30px 26px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-section {
+      padding-top: 0;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 55px;
+      padding: 60px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--paper);
+      box-shadow: 0 20px 45px rgba(47, 81, 70, 0.08);
+    }
+
+    .contact-intro {
+      align-self: center;
+    }
+
+    .contact-intro h2 {
+      margin-bottom: 20px;
+    }
+
+    .contact-intro > p:last-child {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-field label {
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(47, 81, 70, 0.24);
+      border-radius: 14px;
+      outline: none;
+      color: var(--ink);
+      background: var(--cream);
+      font: inherit;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .form-field textarea {
+      min-height: 135px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(47, 81, 70, 0.1);
+    }
+
+    .contact-form .button {
+      justify-content: center;
+      width: fit-content;
+      border: 0;
+      color: var(--paper);
+      background: var(--green);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .contact-form .button:hover {
+      background: #3f6658;
+    }
+
+    .form-confirmation {
+      min-height: 1.6em;
+      margin: 0;
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        padding-top: 160px;
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .about-grid,
+      .drink-grid,
+      .photo-gallery,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card img,
+      .gallery-card:nth-child(2) img {
+        aspect-ratio: 4 / 3;
+      }
+
+      .drinks-heading {
+        display: block;
+      }
+
+      .drinks-note {
+        max-width: none;
+        margin-top: 16px;
+      }
+
+      .hours-card {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        font-size: 3.6rem;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .hours-intro,
+      .hours-list,
+      .contact-card {
+        padding: 38px 27px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="welcome-banner">Bienvenue au Page & Café — nous sommes heureux de vous accueillir.</p>
+    <nav class="container" aria-label="Navigation principale">
+      <a class="logo" href="#" aria-label="Le Page & Café, accueil">
+        <span class="logo-mark" aria-hidden="true">P</span>
+        <span>Le Page & Café</span>
+      </a>
+      <div class="nav-links">
+        <a href="#esprit">Notre univers</a>
+        <a href="#images">En images</a>
+        <a href="#boissons">Les signatures</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#questions">Questions</a>
+        <a href="#contact">Réserver</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content container">
+        <div>
+          <p class="eyebrow">Café · Livres · Petits bonheurs</p>
+          <h1>Une pause à feuilleter.</h1>
+          <p class="hero-intro">
+            Au Page & Café, les pages tournent doucement et les tasses restent chaudes.
+            Installez-vous entre deux rayons, commandez votre boisson préférée et laissez le temps ralentir.
+          </p>
+          <a class="button" href="#boissons">
+            Découvrir nos signatures <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="cup">
+            <span class="steam"></span>
+            <span class="steam second"></span>
+          </div>
+          <div class="book-stack">
+            <div class="book">Récits du matin</div>
+            <div class="book">Carnets de douceur</div>
+            <div class="book">L'art de prendre son temps</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="esprit">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Notre petit refuge</p>
+          <h2>Un lieu fait pour les belles pauses.</h2>
+          <p>Des étagères vivantes, des lumières douces et un accueil sincère : ici, chacun trouve son coin préféré.</p>
+        </div>
+        <div class="about-grid">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">⌁</div>
+            <h3>Une bibliothèque à explorer</h3>
+            <p>Romans, poésie, essais ou albums : nos coups de cœur sont choisis pour vous faire découvrir de nouvelles voix.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">☕</div>
+            <h3>Des recettes de saison</h3>
+            <p>Des cafés préparés avec soin, du chocolat généreux et des recettes gourmandes qui suivent les saisons.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">♡</div>
+            <h3>Le temps de respirer</h3>
+            <p>Une table pour travailler, un fauteuil pour lire ou un moment à partager : chacun vient comme il est.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="images">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">En images</p>
+          <h2>Un aperçu de nos moments préférés.</h2>
+          <p>Des livres à portée de main, de bonnes tasses et cette lumière qui invite à rester.</p>
+        </div>
+
+        <div class="photo-gallery">
+          <figure class="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+              alt="Tasse de café chaud posée dans une ambiance chaleureuse"
+              loading="lazy"
+            >
+            <figcaption>
+              <strong>La première gorgée</strong>
+              Le début tout simple d'une belle pause.
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=85"
+              alt="Rayonnages remplis de livres dans une bibliothèque lumineuse"
+              loading="lazy"
+            >
+            <figcaption>
+              <strong>Des histoires partout</strong>
+              Toujours une nouvelle lecture à découvrir.
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+              alt="Café et carnet sur une table en bois"
+              loading="lazy"
+            >
+            <figcaption>
+              <strong>Un coin pour soi</strong>
+              Lire, écrire ou simplement regarder le temps passer.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="drinks-section" id="boissons">
+      <div class="container">
+        <div class="drinks-heading">
+          <div class="section-heading">
+            <p class="section-kicker">À la carte</p>
+            <h2>Nos trois boissons signatures</h2>
+          </div>
+          <p class="drinks-note">Préparées minute avec des produits choisis pour leur caractère et leur douceur.</p>
+        </div>
+
+        <div class="drink-grid">
+          <article class="drink">
+            <div class="drink-visual visual-latte">
+              <div class="mini-cup" aria-hidden="true">☕</div>
+            </div>
+            <div class="drink-copy">
+              <span class="drink-number">SIGNATURE 01</span>
+              <h3>Latte Miel & Cannelle</h3>
+              <p>Un espresso rond, du lait velouté, une touche de miel des collines et une pincée de cannelle.</p>
+            </div>
+          </article>
+
+          <article class="drink">
+            <div class="drink-visual visual-pistachio">
+              <div class="mini-cup" aria-hidden="true">☕</div>
+            </div>
+            <div class="drink-copy">
+              <span class="drink-number">SIGNATURE 02</span>
+              <h3>Choco Pistache</h3>
+              <p>Un chocolat noir intense adouci par une crème de pistache maison et un nuage de lait.</p>
+            </div>
+          </article>
+
+          <article class="drink">
+            <div class="drink-visual visual-spiced">
+              <div class="mini-cup" aria-hidden="true">☕</div>
+            </div>
+            <div class="drink-copy">
+              <span class="drink-number">SIGNATURE 03</span>
+              <h3>Chaï des Lecteurs</h3>
+              <p>Thé noir, cardamome, gingembre et vanille, servi chaud et légèrement épicé pour les longues lectures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours-section" id="horaires">
+      <div class="container">
+        <div class="hours-card">
+          <div class="hours-intro">
+            <p class="section-kicker">Venez comme vous êtes</p>
+            <h2>Une table vous attend.</h2>
+            <p>Pour une tasse au comptoir, une lecture dans un fauteuil ou une rencontre entre amis.</p>
+          </div>
+          <div class="hours-list">
+            <div class="hours-row">
+              <span>Lundi</span>
+              <span>Fermé</span>
+            </div>
+            <div class="hours-row">
+              <span>Du mardi au vendredi</span>
+              <span>8 h 30 — 19 h</span>
+            </div>
+            <div class="hours-row">
+              <span>Samedi</span>
+              <span>9 h — 20 h</span>
+            </div>
+            <div class="hours-row">
+              <span>Dimanche</span>
+              <span>10 h — 18 h</span>
+            </div>
+            <p class="address">Le Page & Café · 14, rue des Feuilles · 69004 Lyon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials-section" id="avis">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Leur mot doux</p>
+          <h2>Ce que disent nos visiteurs</h2>
+          <p>Des habitués qui aiment retrouver ici une boisson chaleureuse, un bon livre et un accueil sincère.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <figure class="testimonial">
+            <p class="testimonial-rating" aria-label="Note de 5 étoiles sur 5">★★★★★</p>
+            <blockquote>« Mon refuge du samedi matin : un cappuccino parfait et toujours une belle lecture à découvrir. »</blockquote>
+            <figcaption>
+              <strong>Claire</strong>
+              Visite de septembre 2024
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <p class="testimonial-rating" aria-label="Note de 5 étoiles sur 5">★★★★★</p>
+            <blockquote>« Une équipe attentionnée, des fauteuils douillets et une ambiance qui donne envie de rester. »</blockquote>
+            <figcaption>
+              <strong>Thomas</strong>
+              Visite de novembre 2024
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial">
+            <p class="testimonial-rating" aria-label="Note de 5 étoiles sur 5">★★★★★</p>
+            <blockquote>« J’y viens pour un café, je repars avec un nouveau roman. Une vraie parenthèse de bonheur. »</blockquote>
+            <figcaption>
+              <strong>Amélie</strong>
+              Visite de février 2025
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="questions">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Avant votre visite</p>
+          <h2>Questions fréquentes</h2>
+          <p>Tout ce qu’il faut savoir pour préparer une pause agréable au Page & Café.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" id="faq-question-wifi" type="button" aria-expanded="false" aria-controls="faq-answer-wifi">
+                <span>Le Wi-Fi est-il disponible dans le café ?</span>
+                <span class="faq-indicator" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-wifi" role="region" aria-labelledby="faq-question-wifi" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Oui, le Wi-Fi est gratuit pour nos visiteurs. Demandez simplement le mot de passe à l’équipe lors de votre arrivée.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" id="faq-question-table" type="button" aria-expanded="false" aria-controls="faq-answer-table">
+                <span>Peut-on réserver une table à l’avance ?</span>
+                <span class="faq-indicator" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-table" role="region" aria-labelledby="faq-question-table" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Oui. Envoyez-nous une demande avec le jour, l’heure et le nombre de personnes dans le formulaire en bas de la page.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" id="faq-question-gluten" type="button" aria-expanded="false" aria-controls="faq-answer-gluten">
+                <span>Proposez-vous des options sans gluten ?</span>
+                <span class="faq-indicator" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-gluten" role="region" aria-labelledby="faq-question-gluten" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Nous proposons plusieurs boissons et petites douceurs sans gluten. Signalez vos besoins à l’équipe afin qu’elle vous conseille au mieux.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" id="faq-question-livres" type="button" aria-expanded="false" aria-controls="faq-answer-livres">
+                <span>Peut-on acheter les livres sur place ?</span>
+                <span class="faq-indicator" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-livres" role="region" aria-labelledby="faq-question-livres" aria-hidden="true">
+              <div class="faq-answer-inner">
+                <p>Bien sûr. Les livres mis en valeur sur nos étagères sont disponibles à la vente. L’équipe se fera un plaisir de vous en parler.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-intro">
+            <p class="section-kicker">Nous contacter</p>
+            <h2>Réservez votre prochaine pause.</h2>
+            <p>Écrivez-nous pour demander une table. Pensez à préciser le jour, l'heure et le nombre de personnes dans votre message.</p>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-field">
+              <label for="contact-name">Nom</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Adresse e-mail</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" required></textarea>
+            </div>
+
+            <button class="button" type="submit">Envoyer</button>
+            <p class="form-confirmation" id="form-confirmation" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 Le Page & Café</span>
+      <span>Livres, café et douceur de vivre.</span>
+      <span>Au plaisir de vous accueillir très bientôt !</span>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById("contact-form");
+    const formConfirmation = document.getElementById("form-confirmation");
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach((item) => {
+      const question = item.querySelector(".faq-question");
+
+      question.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+
+        faqItems.forEach((otherItem) => {
+          otherItem.classList.remove("is-open");
+          otherItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+          otherItem.querySelector(".faq-answer").setAttribute("aria-hidden", "true");
+        });
+
+        item.classList.toggle("is-open", willOpen);
+        question.setAttribute("aria-expanded", String(willOpen));
+        item.querySelector(".faq-answer").setAttribute("aria-hidden", String(!willOpen));
+      });
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const firstName = document.getElementById("contact-name").value.trim().split(" ")[0];
+      formConfirmation.textContent = `Merci ${firstName} ! Votre demande de réservation a bien été reçue. Nous vous répondrons très bientôt.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
